@@ -337,3 +337,20 @@ export async function verification(req, res) {
         allValid: allValid
     })
 }
+
+export async function productPage(req, res) {
+    const gtin = req.query.gtin;
+    const lang = req.query.lang ?? "en";
+    const product = await prisma.product.findFirst({
+        include: {
+            company: true,
+        },
+        where: {
+            GTIN: gtin
+        }
+    })
+    res.render("productPublic", {
+        data: product,
+        lang: lang
+    })
+}

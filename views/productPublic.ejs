@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="widli=device-widli, initial-scale=1.0" />
+		<title>Product</title>
+		<link rel="stylesheet" href="/style.css" />
+	</head>
+	<body>
+		<section>
+			<a href="?lang=en">EN</a>/<a href="?lang=fr">FR</a>
+			<%= data.company.name %>
+			<br />
+			<img src="/<%= data.image %>" alt="<%= data.brandName %> Image" />
+			<br />
+			<%= data.GTIN %>
+			<br />
+			<%= lang === "en" ? data.description : data.descriptionFr %>
+			<br />
+			Weight: <%= data.grossWeight %> Kg
+			<br />
+			Net Content Weight: <%= data.netWeight %> Kg
+		</section>
+	</body>
+</html>
