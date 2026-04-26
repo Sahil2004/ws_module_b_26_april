@@ -9,6 +9,7 @@ app.use(cors({
     methods: ["POST", "PUT", "GET", "DELETE"]
 }))
 
+app.use(express.json())
 app.use(express.urlencoded({ extended: false }))
 
 app.set("view engine", "ejs")

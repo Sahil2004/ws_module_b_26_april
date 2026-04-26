@@ -177,3 +177,133 @@ export async function deleteProduct(req, res) {
         })
     }
 }
+
+export async function productsList(req, res) {
+    let keyword = req.query.query ?? "";
+    const page = req.query?.page ?? 1;
+    const count = await prisma.product.count()
+    let products = await prisma.product.findMany({
+        include: {
+            company: {
+                include: {
+                    owner: true,
+                    contact: true
+                }
+            }
+        },
+        where: {
+            isHidden: false,
+            OR: [
+                { name: { contains: keyword, mode: 'insensitive' } },
+                { nameFr: { contains: keyword, mode: 'insensitive' } },
+                { description: { contains: keyword, mode: 'insensitive' } },
+                { descriptionFr: { contains: keyword, mode: 'insensitive' } },
+            ]
+        },
+        skip: (page - 1) * 10,
+        take: 10
+    })
+    let result = products.map(p => {
+        return {
+            name: {
+                en: p.name,
+                fr: p.nameFr
+            },
+            description: {
+                en: p.description,
+                fr: p.descriptionFr
+            },
+            gtin: p.GTIN.toString(),
+            brand: p.brandName,
+            countryOfOrigin: p.country,
+            weight: {
+                gross: p.grossWeight,
+                net: p.netWeight,
+                unit: p.weight,
+            },
+            company: {
+                companyName: p.company.name,
+                companyAddress: p.company.address,
+                companyTelephone: p.company.tel,
+                companyEmail: p.company.email,
+                owner: {
+                    name: p.company.owner.name,
+                    mobileNumber: p.company.owner.mobile,
+                    email: p.company.owner.email
+                },
+                contact: {
+                    name: p.company.contact.name,
+                    mobileNumber: p.company.contact.mobile,
+                    email: p.company.contact.email
+                }
+            }
+        }
+    })
+    res.status(200).json({
+        data: result,
+        pagination: {
+            per_page: 10,
+            total_pages: Math.ceil(count / 10.0),
+            current_page: page,
+            next_page_url: page === Math.ceil(count / 10.0) ? null : '/ws_module_b/products.json?page=' + (page + 1).toString(),
+            prev_page_url: page === 1 ? null : '/ws_module_b/products.json?page=' + (page - 1).toString()
+        }
+    })
+}
+
+export async function productInfo(req, res) {
+    let gtin = req.params.gtin
+    if (!gtin) {
+        res.sendStatus(400)
+    }
+    let p = await prisma.product.findFirst({
+        include: {
+            company: {
+                include: {
+                    owner: true,
+                    contact: true
+                }
+            }
+        },
+        where: {
+            isHidden: false,
+            GTIN: gtin
+        }
+    })
+    if (!p) res.sendStatus(404)
+    let result = {
+        name: {
+            en: p.name,
+            fr: p.nameFr
+        },
+        description: {
+            en: p.description,
+            fr: p.descriptionFr
+        },
+        gtin: p.GTIN.toString(),
+        brand: p.brandName,
+        countryOfOrigin: p.country,
+        weight: {
+            gross: p.grossWeight,
+            net: p.netWeight,
+            unit: p.weight,
+        },
+        company: {
+            companyName: p.company.name,
+            companyAddress: p.company.address,
+            companyTelephone: p.company.tel,
+            companyEmail: p.company.email,
+            owner: {
+                name: p.company.owner.name,
+                mobileNumber: p.company.owner.mobile,
+                email: p.company.owner.email
+            },
+            contact: {
+                name: p.company.contact.name,
+                mobileNumber: p.company.contact.mobile,
+                email: p.company.contact.email
+            }
+        }
+    }
+    res.status(200).json(result)
+}
