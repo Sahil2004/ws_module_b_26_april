@@ -2,7 +2,7 @@ import { Router } from "express";
 import { login } from "../controllers/auth.js";
 import { dashboard } from "../controllers/dashboard.js";
 import { addCompany, updateCompany, viewCompany } from "../controllers/companies.js";
-import { createProduct, deleteProduct, newProductPage, product, productInfo, products, productsList, updateProduct } from "../controllers/products.js";
+import { createProduct, deleteProduct, newProductPage, product, productInfo, products, productsList, showVerification, updateProduct, verification } from "../controllers/products.js";
 import { upload } from "../utils/upload.js";
 
 const router = Router()
@@ -21,5 +21,7 @@ router.get("/products/:gtin", product)
 router.post("/products/:gtin", upload.single("image"), updateProduct)
 router.get("/products/:gtin/delete", deleteProduct)
 router.get("/products.json", productsList)
+router.get("/verification", showVerification)
+router.post("/verification", verification)
 
 export { router as mainRouter }

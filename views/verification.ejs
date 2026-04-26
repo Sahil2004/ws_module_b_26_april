@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>GTIN Verification</title>
+	</head>
+	<body>
+		<form action="/ws_module_b/verification" method="POST">
+			<textarea name="codes" id="codes" required></textarea>
+            <br>
+            <input type="submit" value="Verify">
+		</form>
+        <% if (locals.data) { %>
+            <% if (allValid) { %>
+                All Valid <img src="/tick.png" alt="Tick" height="20">
+            <% } %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% data.forEach(row => { %>
+                    <tr>
+                        <td><%= row.code %></td>
+                        <td><%= row.status %></td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        <% } %>
+	</body>
+</html>

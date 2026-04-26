@@ -307,3 +307,33 @@ export async function productInfo(req, res) {
     }
     res.status(200).json(result)
 }
+
+export async function showVerification(req, res) {
+    res.render("verification")
+}
+
+export async function verification(req, res) {
+    const codes = req.body.codes;
+    const result = codes.split("\n").map(async (c) => {
+        const r = await prisma.product.findFirst({
+            where: {
+                GTIN: parseInt(c)
+            }
+        })
+        return {
+            code: c,
+            status: r ? true : false
+        }
+    })
+    const final = await Promise.all(result)
+    let allValid = true;
+    final.forEach(f => {
+        if (f.status === false) {
+            allValid = false;
+        }
+    })
+    res.render("verification", {
+        data: final,
+        allValid: allValid
+    })
+}
