@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Company</title>
+		<link rel="stylesheet" href="/style.css" />
+	</head>
+	<body>
+		<section>
+            <h1><%= comp.name %></h1>
+            <form action="/ws_module_b/company/<%= comp.id %>" method="POST">
+                <input type="hidden" name="pwd" value="admin">
+                <ul>
+                        <li>Name: <input type="text" name="name" id="name" value="<%= comp.name %>"></li>
+                        <li>Address: <input type="text" name="address" id="address" value="<%= comp.address %>"></li>
+                        <li>Tel: <input type="tel" name="tel" id="tel" value="<%= comp.tel %>"></li>
+                        <li>Email: <input type="email" name="email" id="email" value="<%= comp.email %>"></li>
+                        <li>Owner's Name: <input type="text" name="oname" id="oname" value="<%= comp.owner.name %>"></li>
+                        <li>Owner's Mobile: <input type="text" name="omobile" id="omobile" value="<%= comp.owner.mobile %>"></li>
+                        <li>Owner's Email: <input type="email" name="oemail" id="oemail" value="<%= comp.owner.email %>"></li>
+                        <li>Contact's Name: <input type="text" name="cname" id="cname" value="<%= comp.contact.name %>"></li>
+                        <li>Contact's Mobile: <input type="tel" name="cmobile" id="cmobile" value="<%= comp.contact.mobile %>"></li>
+                        <li>Contact's Email: <input type="email" name="cemail" id="cemail" value="<%= comp.contact.email %>"></li>
+                        <% if (comp.is_deactivated) { %>
+                            <li>Deactivated: <input type="checkbox" name="deactivated" id="deactivated" checked="<%= comp.is_deactivated %>"></li>
+                        <% } else { %>
+                            <li>Deactivated: <input type="checkbox" name="deactivated" id="deactivated"></li>
+                        <% } %>
+                </ul>
+                <input type="submit" value="Submit">
+            </form>
+   <% if (locals.comp.products.length > 0) { %>
+			<table border="1">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>Tel</th>
+                        <th>Email</th>
+                        <th>Owner's Name</th>
+                        <th>Owner's Mobile</th>
+                        <th>Owner's Email</th>
+                        <th>Contact's Name</th>
+                        <th>Contact's Mobile</th>
+                        <th>Contact's Email</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% companies.forEach(comp => { %>
+                        <tr>
+                            <td><%= comp.name %></td>
+                            <td><%= comp.address %></td>
+                            <td><%= comp.tel %></td>
+                            <td><%= comp.email %></td>
+                            <td><%= comp.owner.name %></td>
+                            <td><%= comp.owner.mobile %></td>
+                            <td><%= comp.owner.email %></td>
+                            <td><%= comp.contact.name %></td>
+                            <td><%= comp.contact.mobile %></td>
+                            <td><%= comp.contact.email %></td>
+                            <td><a href="company/<%= comp.id %>?pwd=admin">View</a></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+   <% } %>
+		</section>
+	</body>
+</html>

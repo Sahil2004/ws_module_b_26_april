@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Dashboard</title>
+		<link rel="stylesheet" href="/style.css" />
+	</head>
+	<body>
+		<section>
+			<h1>Companies</h1>
+            <form action="companies" method="POST">
+                <input type="hidden" name="pwd" value="admin">
+                <ul>
+                        <li>Name: <input type="text" name="name" id="name"></li>
+                        <li>Address: <input type="text" name="address" id="address"></li>
+                        <li>Tel: <input type="tel" name="tel" id="tel"></li>
+                        <li>Email: <input type="email" name="email" id="email"></li>
+                        <li>Owner's Name: <input type="text" name="oname" id="oname"></li>
+                        <li>Owner's Mobile: <input type="text" name="omobile" id="omobile"></li>
+                        <li>Owner's Email: <input type="email" name="oemail" id="oemail"></li>
+                        <li>Contact's Name: <input type="text" name="cname" id="cname"></li>
+                        <li>Contact's Mobile: <input type="tel" name="cmobile" id="cmobile"></li>
+                        <li>Contact's Email: <input type="email" name="cemail" id="cemail"></li>
+                </ul>
+                <input type="submit" value="Submit">
+            </form>
+   <% if (locals.companies) { %>
+			<table border="1">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>Tel</th>
+                        <th>Email</th>
+                        <th>Owner's Name</th>
+                        <th>Owner's Mobile</th>
+                        <th>Owner's Email</th>
+                        <th>Contact's Name</th>
+                        <th>Contact's Mobile</th>
+                        <th>Contact's Email</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% companies.forEach(comp => { %>
+                        <% if (!comp.is_deactivated) { %>
+                         
+                        <tr>
+                            <td><%= comp.name %></td>
+                            <td><%= comp.address %></td>
+                            <td><%= comp.tel %></td>
+                            <td><%= comp.email %></td>
+                            <td><%= comp.owner.name %></td>
+                            <td><%= comp.owner.mobile %></td>
+                            <td><%= comp.owner.email %></td>
+                            <td><%= comp.contact.name %></td>
+                            <td><%= comp.contact.mobile %></td>
+                            <td><%= comp.contact.email %></td>
+                            <td><a href="company/<%= comp.id %>?pwd=admin">View</a></td>
+                        </tr>
+                        <% } %>
+                    <% }) %>
+                </tbody>
+            </table>
+   <h2>Deactivated Companies:</h2>
+			<table border="1">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Address</th>
+                        <th>Tel</th>
+                        <th>Email</th>
+                        <th>Owner's Name</th>
+                        <th>Owner's Mobile</th>
+                        <th>Owner's Email</th>
+                        <th>Contact's Name</th>
+                        <th>Contact's Mobile</th>
+                        <th>Contact's Email</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% companies.forEach(comp => { %>
+                        <% if (comp.is_deactivated) { %>
+                         
+                        <tr>
+                            <td><%= comp.name %></td>
+                            <td><%= comp.address %></td>
+                            <td><%= comp.tel %></td>
+                            <td><%= comp.email %></td>
+                            <td><%= comp.owner.name %></td>
+                            <td><%= comp.owner.mobile %></td>
+                            <td><%= comp.owner.email %></td>
+                            <td><%= comp.contact.name %></td>
+                            <td><%= comp.contact.mobile %></td>
+                            <td><%= comp.contact.email %></td>
+                            <td><a href="company/<%= comp.id %>?pwd=admin">View</a></td>
+                        </tr>
+                        <% } %>
+                    <% }) %>
+                </tbody>
+            </table>
+   <% } %>
+   <a href="/ws_module_b/products?pwd=admin">View Products</a>
+		</section>
+	</body>
+</html>

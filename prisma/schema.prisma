@@ -1,0 +1,53 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Company {
+  id             String    @id @default(uuid(4))
+  name           String?
+  address        String?
+  tel            Int?
+  email          String    @unique
+  owner_id       String
+  owner          User      @relation("owned", fields: [owner_id], references: [id], onDelete: Cascade)
+  contact_id     String
+  contact        User      @relation("contact", fields: [contact_id], references: [id], onDelete: Cascade)
+  products       Product[]
+  is_deactivated Boolean   @default(false)
+}
+
+model User {
+  id               String    @id @default(uuid(4))
+  name             String
+  mobile           Int
+  email            String    @unique
+  ownedCompanies   Company[] @relation("owned")
+  contactCompanies Company[] @relation("contact")
+}
+
+model Product {
+  id            String  @id @default(uuid(4))
+  name          String
+  nameFr        String
+  GTIN          Int
+  description   String?
+  descriptionFr String?
+  brandName     String
+  country       String
+  grossWeight   Int?
+  netWeight     Int?
+  weight        Int?
+  isHidden      Boolean @default(false)
+  company       Company @relation(fields: [companyId], references: [id])
+  companyId     String
+}

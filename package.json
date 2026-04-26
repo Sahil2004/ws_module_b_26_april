@@ -1,0 +1,35 @@
+{
+	"name": "ws_module_b_26_april",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.js",
+	"scripts": {
+		"dev": "nodemon src/server.js"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Sahil2004/ws_module_b_26_april.git"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"type": "module",
+	"bugs": {
+		"url": "https://github.com/Sahil2004/ws_module_b_26_april/issues"
+	},
+	"homepage": "https://github.com/Sahil2004/ws_module_b_26_april#readme",
+	"devDependencies": {
+		"nodemon": "^3.1.14",
+		"prisma": "^7.8.0"
+	},
+	"dependencies": {
+		"@prisma/adapter-pg": "^7.8.0",
+		"@prisma/client": "^7.8.0",
+		"cors": "^2.8.6",
+		"ejs": "^5.0.2",
+		"express": "^5.2.1",
+		"express-validator": "^7.3.2",
+		"multer": "^2.1.1",
+		"pg-promise": "^12.6.2"
+	}
+}
