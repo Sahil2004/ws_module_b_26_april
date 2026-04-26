@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="widli=device-widli, initial-scale=1.0" />
+		<title>Dashboard</title>
+		<link rel="stylesheet" href="/style.css" />
+	</head>
+	<body>
+		<section>
+			<h1>Create Product</h1>
+			<a href="/ws_module_b/products?pwd=admin">View all Products</a>
+            <% if (locals.error) { %>
+                <h2>Error: <%= error %></h2>
+            <% } %>
+			<form action="/ws_module_b/products" method="POST" enctype="multipart/form-data">
+				<input type="hidden" name="pwd" value="admin" />
+				<ul>
+					<li>
+						Image: <input type="file" name="image" id="image" />
+					</li>
+					<li>Name: <input type="text" name="name" id="name" /></li>
+					<li>
+						Name (in French):
+						<input type="text" name="nameFr" id="nameFr" />
+					</li>
+					<li>GTIN: <input type="number" name="GTIN" id="GTIN" /></li>
+					<li>
+						Description:
+						<textarea
+							name="description"
+							id="description"
+							rows="4"
+							cols="30"
+						></textarea>
+					</li>
+                    <li>
+						Description (in French):
+						<textarea
+							name="descriptionFr"
+							id="descriptionFr"
+							rows="4"
+							cols="30"
+						></textarea>
+                    </li>
+					<li>
+						Brand:
+						<input type="text" name="brandName" id="brandName" />
+					</li>
+					<li>
+						Country:
+						<input type="text" name="country" id="country" />
+					</li>
+					<li>
+						Gross Weight:
+						<input
+							type="number"
+							name="grossWeight"
+							id="grossWeight"
+						/>
+					</li>
+					<li>
+						Net Content Weight:
+						<input type="number" name="netWeight" id="netWeight" />
+					</li>
+					<li>
+						Weight Unit:
+						<input type="number" name="weight" id="weight" />
+					</li>
+                    <li>Company:
+                        <select name="companyId" id="companyId">
+                            <% companies.forEach(comp => { %>
+                                <option value="<%= comp.id %>"><%= comp.name %></option>
+                            <% }) %>
+                        </select>
+                    </li>
+				</ul>
+				<input type="submit" value="Submit" />
+			</form>
+			<a href="/ws_module_b/dashboard?pwd=admin">View Dashboard</a>
+		</section>
+	</body>
+</html>

@@ -14,6 +14,7 @@ app.use(express.urlencoded({ extended: false }))
 app.set("view engine", "ejs")
 app.set("views", "views/")
 
+app.use("/uploads", express.static("uploads"))
 app.use("/ws_module_b", mainRouter)
 app.use(express.static("public"))
 

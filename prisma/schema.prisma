@@ -39,7 +39,8 @@ model Product {
   id            String  @id @default(uuid(4))
   name          String
   nameFr        String
-  GTIN          Int
+  GTIN          BigInt  @unique
+  image         String  @default("uploads/default.png")
   description   String?
   descriptionFr String?
   brandName     String
