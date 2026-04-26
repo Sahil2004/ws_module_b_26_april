@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Dashboard</title>
+		<title>Products</title>
 		<link rel="stylesheet" href="/style.css" />
 	</head>
 	<body>
@@ -44,7 +44,7 @@
                             <td><%= data.grossWeight %></td>
                             <td><%= data.netWeight %></td>
                             <td><%= data.weight %></td>
-                            <td><a href="products/<%= data.GTIN %>?pwd=admin">View</a></td>
+                            <td><a href="/ws_module_b/products/<%= data.GTIN %>?pwd=admin">View</a></td>
                         </tr>
                     <% }) %>
                 </tbody>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="widli=device-widli, initial-scale=1.0" />
+		<title>Product</title>
+		<link rel="stylesheet" href="/style.css" />
+	</head>
+	<body>
+		<section>
+			<h1>Product</h1>
+			<a href="products?pwd=admin">All Products</a>
+            <% if (locals.error) { %>
+                <h2>Error: <%= error %></h2>
+            <% } %>
+			<form action="/ws_module_b/products/<%= data.GTIN %>" method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="pwd" value="admin">
+                <input type="hidden" name="companyId" value="<%= data.companyId %>">
+				<ul>
+					<li>
+						Image: <input type="file" name="image" id="image" />
+					</li>
+					<li>
+						Name:
+						<input
+							type="text"
+							name="name"
+							id="name"
+							value="<%= data.name %>"
+						/>
+					</li>
+					<li>
+						Name (in French):
+						<input
+							type="text"
+							name="nameFr"
+							id="nameFr"
+							value="<%= data.nameFr %>"
+						/>
+					</li>
+					<li>
+						GTIN:
+						<input
+							type="number"
+							name="GTIN"
+							id="GTIN"
+							value="<%= data.GTIN %>"
+						/>
+					</li>
+					<li>
+						Description:
+						<textarea name="description" id="description">
+<%= data.description %></textarea
+						>
+					</li>
+					<li>
+						Description (in French):
+						<textarea name="descriptionFr" id="descriptionFr">
+<%= data.descriptionFr %></textarea
+						>
+					</li>
+					<li>
+						Brand:
+						<input
+							type="text"
+							name="brandName"
+							id="brandName"
+							value="<%= data.brandName %>"
+						/>
+					</li>
+					<li>
+						Country:
+						<input
+							type="text"
+							name="country"
+							id="country"
+							value="<%= data.country %>"
+						/>
+					</li>
+					<li>
+						Gross Weight:
+						<input
+							type="number"
+							name="grossWeight"
+							id="grossWeight"
+							value="<%= data.grossWeight %>"
+						/>
+					</li>
+					<li>
+						Net Content Weight:
+						<input
+							type="number"
+							name="netWeight"
+							id="netWeight"
+							value="<%= data.netWeight %>"
+						/>
+					</li>
+					<li>
+						Weight Unit:
+						<input
+							type="number"
+							name="weight"
+							id="weight"
+							value="<%= data.weight %>"
+						/>
+					</li>
+                    <li>
+                        Is Hidden:
+                        <% if (data.isHidden) { %>
+                            <input type="checkbox" name="isHidden" id="isHidden" checked>
+                        <% } else { %>
+                            <input type="checkbox" name="isHidden" id="isHidden">
+                        <% } %>
+                    </li>
+				</ul>
+                <a href="/ws_module_b/products/<%= data.GTIN %>/delete?pwd=admin">Delete</a>
+                <input type="submit" value="Update">
+			</form>
+			<a href="/ws_module_b/dashboard?pwd=admin">View Dashboard</a>
+		</section>
+	</body>
+</html>
